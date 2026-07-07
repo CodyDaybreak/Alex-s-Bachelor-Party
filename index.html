@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alex's Big Boy Bachelor Party</title>
+<style>
+  /*
+    Images live in the "images" folder next to this file. To swap any of
+    them out, just replace the file with a new one using the same name:
+      images/hero-banner.jpg     (top banner, wide)
+      images/minigolf-meme.jpeg  (minigolf card, small)
+      images/dnb-banner.webp     (Dave & Buster's card)
+      images/dnb-vr.jpg          (Dave & Buster's card, small)
+      images/dinner-banner.jpg   (dinner card)
+      images/jackbox.jpg         (Casa de Shahan card, banner)
+      images/jackbox2.avif       (Casa de Shahan card, small)
+      images/cameo-mariners.jpg  (Featuring — Mariners announcer)
+      images/cameo-chad.jpeg     (Featuring — Chad Gardner)
+    If a file is ever missing, that slot shows a gray placeholder with its filename.
+  */
+  :root{
+    --navy:#002244;
+    --navy2:#0a3363;
+    --green:#69BE28;
+    --greendark:#3f7a13;
+    --steel:#A5ACAF;
+    --steeldark:#54595c;
+    --bg:#f2f4f3;
+    --ink:#151a1e;
+    --card:#ffffff;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Georgia', 'Times New Roman', serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.5;
+  }
+  h1,h2,h3{font-family:'Trebuchet MS', Verdana, sans-serif;}
+  a{color:var(--navy2);}
+
+  /* HERO */
+  .hero{
+    background:linear-gradient(160deg, var(--navy), var(--navy2) 70%);
+    color:#fff;
+    padding:0 0 0;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-banner{
+    width:100%; height:200px; object-fit:cover; display:block;
+  }
+  .hero-inner{padding:34px 20px 36px;}
+  .hero h1{
+    font-size:clamp(28px,6vw,50px);
+    margin:0 0 8px;
+  }
+  .hero p.sub{
+    font-size:clamp(14px,2.4vw,17px);
+    color:var(--steel);
+    margin:0;
+    font-family:Verdana, sans-serif;
+  }
+
+  /* NAV */
+  .nav{
+    position:sticky; top:0; z-index:50;
+    background:var(--navy);
+    display:flex; justify-content:center; gap:4px;
+    padding:8px; flex-wrap:wrap;
+    box-shadow:0 2px 8px rgba(0,0,0,.25);
+  }
+  .nav button{
+    background:transparent; border:none; color:var(--steel);
+    padding:9px 16px; border-radius:8px; cursor:pointer;
+    font-family:Verdana, sans-serif; font-size:13px; font-weight:bold;
+    letter-spacing:.5px; transition:.15s;
+  }
+  .nav button:hover{background:rgba(255,255,255,.1); color:#fff;}
+  .nav button.active{background:var(--green); color:var(--navy);}
+
+  main{max-width:820px; margin:0 auto; padding:26px 16px 80px;}
+  section{display:none; animation:fade .25s ease;}
+  section.active{display:block;}
+  @keyframes fade{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+
+  .section-title{
+    text-align:center; margin-bottom:6px; color:var(--navy); font-size:26px;
+  }
+  .section-tag{
+    text-align:center; color:var(--steeldark); font-family:Verdana, sans-serif; margin-bottom:24px; font-size:13px;
+  }
+
+  /* IMAGE PLACEHOLDER */
+  .img-slot{width:100%; display:block; object-fit:cover; border-radius:10px 10px 0 0;}
+  .img-placeholder{
+    width:100%; display:flex; align-items:center; justify-content:center;
+    background:repeating-linear-gradient(45deg, #e7eae8, #e7eae8 10px, #dde1de 10px, #dde1de 20px);
+    color:var(--steeldark); font-family:Verdana, sans-serif; font-size:11.5px;
+    border-radius:10px 10px 0 0; text-align:center; padding:8px;
+  }
+  .img-slot-sm{max-width:140px; border-radius:8px; margin-top:8px;}
+  .img-placeholder-sm{
+    max-width:140px; height:90px; display:flex; align-items:center; justify-content:center;
+    background:repeating-linear-gradient(45deg, #e7eae8, #e7eae8 10px, #dde1de 10px, #dde1de 20px);
+    color:var(--steeldark); font-family:Verdana, sans-serif; font-size:10.5px;
+    border-radius:8px; margin-top:8px; text-align:center; padding:6px;
+  }
+
+  /* SCHEDULE CARDS */
+  .event{
+    background:var(--card); border-radius:14px; margin-bottom:16px;
+    border-left:6px solid var(--green);
+    box-shadow:0 3px 10px rgba(0,0,0,.06);
+    overflow:hidden;
+  }
+  .event-body{padding:18px 20px;}
+  .event-time{
+    display:inline-block; background:var(--navy); color:#fff; font-family:Verdana, sans-serif;
+    font-size:12px; padding:3px 10px; border-radius:999px; margin-bottom:8px;
+  }
+  .event-title{font-size:19px; margin:2px 0 6px; color:var(--navy); display:flex; align-items:center; gap:8px;}
+  .event p{margin:3px 0; font-size:14.5px;}
+  .event .label{font-weight:bold; color:var(--steeldark); font-family:Verdana, sans-serif; font-size:12px; text-transform:uppercase; letter-spacing:.4px;}
+  .event a.btn{
+    display:inline-flex; align-items:center; gap:6px; margin-top:8px; margin-right:6px; background:var(--green); color:var(--navy); text-decoration:none;
+    padding:7px 16px; border-radius:999px; font-size:13px; font-weight:bold; font-family:Verdana, sans-serif;
+    box-shadow:0 2px 5px rgba(0,0,0,.15); transition:transform .1s, box-shadow .1s;
+  }
+  .event a.btn:hover{transform:translateY(-1px); box-shadow:0 4px 8px rgba(0,0,0,.2);}
+  .event a.btn.alt{background:var(--navy); color:#fff;}
+  .event a.btn .btn-icon{font-size:14px;}
+  .emoji-tag{font-size:26px;}
+
+  /* MONEY TAB */
+  .money-summary{
+    background:var(--card); border-radius:14px; padding:18px; margin-bottom:20px; box-shadow:0 3px 10px rgba(0,0,0,.06);
+  }
+  table.cost-table{width:100%; border-collapse:collapse; font-size:14.5px;}
+  table.cost-table th, table.cost-table td{padding:10px 8px; text-align:left; border-bottom:1px solid #eee;}
+  table.cost-table th{background:var(--navy); color:#fff; font-family:Verdana, sans-serif; font-size:12px; text-transform:uppercase;}
+  table.cost-table tr:last-child td{border-bottom:none;}
+  .pool-box{
+    background:var(--card); border:2px dashed var(--green); border-radius:14px; padding:18px; margin-bottom:16px;
+  }
+  .pool-box h3{margin-top:0; color:var(--navy);}
+  .contrib-list{list-style:none; padding:0; margin:10px 0 0;}
+  .contrib-list li{
+    display:flex; align-items:center; gap:10px; padding:6px 0; font-size:14px; font-family:Verdana, sans-serif;
+  }
+  .contrib-list input[type=checkbox]{width:17px; height:17px; accent-color:var(--green);}
+  .add-name{
+    margin-top:10px; display:flex; gap:8px;
+  }
+  .add-name input{flex:1; padding:7px 10px; border-radius:8px; border:1px solid #ccc; font-size:13px;}
+  .add-name button{
+    background:var(--navy); color:#fff; border:none; border-radius:8px; padding:7px 14px; cursor:pointer; font-size:13px;
+  }
+
+  /* EXTRAS */
+  .cameo-card{
+    background:var(--card); border-radius:14px; padding:16px 18px; margin-bottom:14px; box-shadow:0 3px 10px rgba(0,0,0,.06);
+    display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
+  }
+  .cameo-card .info{display:flex; align-items:center; gap:12px; flex:1;}
+  .cameo-card .info h4{margin:0 0 4px; color:var(--navy); font-size:16px;}
+  .cameo-card .info p{margin:0; font-size:13px; color:var(--steeldark);}
+  .cameo-card .price{font-weight:bold; color:var(--greendark); font-family:Verdana, sans-serif;}
+  .cameo-thumb{width:64px; height:64px; object-fit:cover; border-radius:10px; flex-shrink:0;}
+  .cameo-thumb-ph{
+    width:64px; height:64px; border-radius:10px; flex-shrink:0;
+    background:repeating-linear-gradient(45deg, #e7eae8, #e7eae8 6px, #dde1de 6px, #dde1de 12px);
+    display:flex; align-items:center; justify-content:center; font-size:8px; color:var(--steeldark);
+    font-family:Verdana, sans-serif; text-align:center; padding:2px;
+  }
+  .vote-btn{
+    background:var(--navy); color:#fff; border:none; border-radius:999px; padding:7px 16px; cursor:pointer;
+    font-family:Verdana, sans-serif; font-size:12px; font-weight:bold;
+  }
+  .vote-btn.voted{background:var(--green); color:var(--navy);}
+  .vote-count{font-size:12px; color:var(--steeldark); margin-left:6px;}
+
+  footer{
+    text-align:center; padding:24px; color:var(--steeldark); font-family:Verdana, sans-serif; font-size:12px;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <img class="hero-banner" src="images/hero-banner.jpg" alt="" onerror="imgFallback(this,'images/hero-banner.jpg','200px')">
+  <div class="hero-inner">
+    <h1>Alex's Big Boy Bachelor Party</h1>
+    <p class="sub">Vista &amp; Carlsbad, CA — one day, five stops</p>
+  </div>
+</div>
+
+<div class="nav" id="nav">
+  <button data-target="schedule" class="active">Schedule</button>
+  <button data-target="money">The Bill</button>
+  <button data-target="extras">Featuring</button>
+</div>
+
+<main>
+
+  <!-- SCHEDULE -->
+  <section id="schedule" class="active">
+    <h2 class="section-title">Day-Of Schedule</h2>
+    <p class="section-tag">Five stops. Keep this tab open.</p>
+
+    <div class="event" data-id="ev1">
+      <div class="event-body">
+        <span class="event-time">12:00 PM</span>
+        <div class="event-title"><span class="emoji-tag">☕</span> Coffee Meetup</div>
+        <p><span class="label">Location:</span> TBD — check group chat</p>
+        <p><span class="label">Price:</span> TBD</p>
+      </div>
+    </div>
+
+    <div class="event" data-id="ev2">
+      <div class="event-body">
+        <span class="event-time">1:30 PM</span>
+        <div class="event-title"><span class="emoji-tag">⛳</span> Minigolf — Boomers Vista</div>
+        <p><span class="label">Address:</span> 1525 W Vista Way, Vista, CA 92083</p>
+        <p><span class="label">Price:</span> Under $30/person</p>
+        <p>
+          <a class="btn" href="https://boomersparks.com/vista/attractions/mini-golf/" target="_blank"><span class="btn-icon">🔗</span> Website</a>
+          <a class="btn alt" href="https://maps.google.com/?q=1525+W+Vista+Way+Vista+CA+92083" target="_blank"><span class="btn-icon">📍</span> Directions</a>
+        </p>
+        <img class="img-slot-sm" src="images/minigolf-meme.jpeg" alt="" onerror="imgFallbackSm(this,'images/minigolf-meme.jpeg')">
+      </div>
+    </div>
+
+    <div class="event" data-id="ev3">
+      <img class="img-slot" style="height:150px;" src="images/dnb-banner.webp" alt="" onerror="imgFallback(this,'images/dnb-banner.webp','150px')">
+      <div class="event-body">
+        <span class="event-time">3:30 / 4:00 PM</span>
+        <div class="event-title"><span class="emoji-tag">🕹️</span> Dave &amp; Buster's</div>
+        <p><span class="label">Address:</span> 2501 El Camino Real, Carlsbad, CA 92008</p>
+        <p><span class="label">Price:</span> Your call — chip in $10–$20 for Alex's arcade card</p>
+        <p>
+          <a class="btn" href="https://www.daveandbusters.com/us/en/play/summer-season-pass" target="_blank"><span class="btn-icon">🔗</span> Website</a>
+          <a class="btn alt" href="https://maps.google.com/?q=2501+El+Camino+Real+Carlsbad+CA+92008" target="_blank"><span class="btn-icon">📍</span> Directions</a>
+        </p>
+        <img class="img-slot-sm" src="images/dnb-vr.jpg" alt="" onerror="imgFallbackSm(this,'images/dnb-vr.jpg')">
+      </div>
+    </div>
+
+    <div class="event" data-id="ev4">
+      <img class="img-slot" style="height:150px;" src="images/dinner-banner.jpg" alt="" onerror="imgFallback(this,'images/dinner-banner.jpg','150px')">
+      <div class="event-body">
+        <span class="event-time">5:00 / 5:30 PM</span>
+        <div class="event-title"><span class="emoji-tag">🍣</span> Dinner — Blue Ocean Sushi</div>
+        <p><span class="label">Address:</span> 2958 Madison St, Carlsbad, CA 92008</p>
+        <p><span class="label">Price:</span> $$</p>
+        <p>
+          <a class="btn" href="https://blueoceansushibar.com/carlsbad/" target="_blank"><span class="btn-icon">🔗</span> Website</a>
+          <a class="btn alt" href="https://maps.google.com/?q=2958+Madison+St+Carlsbad+CA+92008" target="_blank"><span class="btn-icon">📍</span> Directions</a>
+        </p>
+      </div>
+    </div>
+
+    <div class="event" data-id="ev5">
+      <img class="img-slot" style="height:150px;" src="images/jackbox.jpg" alt="" onerror="imgFallback(this,'images/jackbox.jpg','150px')">
+      <div class="event-body">
+        <span class="event-time">7:00 PM</span>
+        <div class="event-title"><span class="emoji-tag">🎮</span> Hangs at Casa de Shahan</div>
+        <p><span class="label">Address:</span> <a href="https://maps.google.com/?q=420+Smilax+Rd+San+Marcos+CA+92078" target="_blank">420 Smilax Rd, San Marcos, CA 92078 <span class="btn-icon">📍</span></a></p>
+        <p><span class="label">Parking:</span> Limited/street parking only</p>
+        <p><span class="label">Bring:</span> Drinks &amp; snacks to share, plus a pack of Pokémon cards — game prizes for the evening</p>
+        <img class="img-slot-sm" src="images/jackbox2.avif" alt="" onerror="imgFallbackSm(this,'images/jackbox2.avif')">
+      </div>
+    </div>
+  </section>
+
+  <!-- MONEY -->
+  <section id="money">
+    <h2 class="section-title">The Bill</h2>
+    <p class="section-tag">Track your contributions here.</p>
+
+    <div class="money-summary">
+      <table class="cost-table">
+        <tr><th>Item</th><th>Est. Cost</th><th>Who Pays</th></tr>
+        <tr><td>Coffee</td><td>TBD</td><td>Everyone (individually)</td></tr>
+        <tr><td>Minigolf</td><td>&lt;$30/person</td><td>Everyone (individually)</td></tr>
+        <tr><td>D&amp;B Arcade Card (Alex's)</td><td>$10–$20+ per person, pooled</td><td>Group pool → Alex</td></tr>
+        <tr><td>Dinner</td><td>$$</td><td>Everyone (individually)</td></tr>
+        <tr><td>Cameo Shoutout</td><td>$22–$88</td><td>Optional group pool</td></tr>
+      </table>
+    </div>
+
+    <div class="pool-box">
+      <h3>Dave &amp; Buster's Card Pool for Alex</h3>
+      <p>Suggested $10–$20/person, no cap on generosity.</p>
+      <ul class="contrib-list" id="dbPoolList"></ul>
+      <div class="add-name">
+        <input type="text" id="dbNameInput" placeholder="Your name">
+        <button onclick="addContributor('dbPoolList','db')">Add me</button>
+      </div>
+    </div>
+
+    <div class="pool-box">
+      <h3>Cameo Pool</h3>
+      <p>If enough people are in, we commission a Cameo shoutout for Alex. Check the box once you've sent your cut.</p>
+      <ul class="contrib-list" id="cameoPoolList"></ul>
+      <div class="add-name">
+        <input type="text" id="cameoNameInput" placeholder="Your name">
+        <button onclick="addContributor('cameoPoolList','cameo')">Add me</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURING -->
+  <section id="extras">
+    <h2 class="section-title">Featuring</h2>
+    <p class="section-tag">Vote for Alex's Cameo shoutout.</p>
+
+    <div class="cameo-card">
+      <div class="info">
+        <img class="cameo-thumb" src="images/cameo-mariners.jpg" alt="" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'cameo-thumb-ph',textContent:'images/cameo-mariners.jpg'}))">
+        <div>
+          <h4>Seattle Mariners Announcer</h4>
+          <p>Stadium announcer for the Seattle Mariners at T-Mobile Park.</p>
+        </div>
+      </div>
+      <div>
+        <span class="price">~$22</span>
+        <button class="vote-btn" onclick="vote(this,'mariners')">Vote<span class="vote-count" id="count-mariners">0</span></button>
+      </div>
+    </div>
+    <div class="cameo-card">
+      <div class="info">
+        <img class="cameo-thumb" src="images/cameo-chad.jpeg" alt="" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'cameo-thumb-ph',textContent:'images/cameo-chad.jpeg'}))">
+        <div>
+          <h4>Chad Gardner (Kings Kaleidoscope)</h4>
+          <p>Front man for Kings Kaleidoscope, Alex's favorite band.</p>
+        </div>
+      </div>
+      <div>
+        <span class="price">~$88</span>
+        <button class="vote-btn" onclick="vote(this,'chad')">Vote<span class="vote-count" id="count-chad">0</span></button>
+      </div>
+    </div>
+    <div class="cameo-card">
+      <div class="info">
+        <div class="cameo-thumb-ph" style="font-size:26px;">👔</div>
+        <div>
+          <h4>Alex requested a custom shirt</h4>
+          <p>Group chat is open for design pitches.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>Congrats Alex &amp; Emily.</footer>
+
+<script>
+  function imgFallback(img, path, height){
+    const div = document.createElement('div');
+    div.className = 'img-placeholder';
+    div.style.height = height || '150px';
+    div.textContent = path;
+    img.replaceWith(div);
+  }
+  function imgFallbackSm(img, path){
+    const div = document.createElement('div');
+    div.className = 'img-placeholder-sm';
+    div.textContent = path;
+    img.replaceWith(div);
+  }
+
+  // NAV
+  const buttons = document.querySelectorAll('.nav button');
+  const sections = document.querySelectorAll('main section');
+  buttons.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      buttons.forEach(b=>b.classList.remove('active'));
+      sections.forEach(s=>s.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.target).classList.add('active');
+      localStorage.setItem('bp_activeTab', btn.dataset.target);
+    });
+  });
+  const savedTab = localStorage.getItem('bp_activeTab');
+  if(savedTab && document.getElementById(savedTab)){
+    buttons.forEach(b=>b.classList.remove('active'));
+    sections.forEach(s=>s.classList.remove('active'));
+    document.querySelector(`.nav button[data-target="${savedTab}"]`).classList.add('active');
+    document.getElementById(savedTab).classList.add('active');
+  }
+
+  // CONTRIBUTOR POOLS
+  function loadPool(key){
+    return JSON.parse(localStorage.getItem('bp_pool_'+key) || '[]');
+  }
+  function savePool(key, arr){
+    localStorage.setItem('bp_pool_'+key, JSON.stringify(arr));
+  }
+  function renderPool(listId, key){
+    const list = document.getElementById(listId);
+    const data = loadPool(key);
+    list.innerHTML = '';
+    data.forEach((entry, idx)=>{
+      const li = document.createElement('li');
+      li.innerHTML = `<input type="checkbox" ${entry.paid?'checked':''} onchange="markPaid('${key}',${idx},this.checked)"> <span>${entry.name}</span> <span style="margin-left:auto;color:var(--steeldark);">${entry.paid?'paid':'not paid yet'}</span>`;
+      list.appendChild(li);
+    });
+  }
+  function addContributor(listId, key){
+    const inputId = key === 'db' ? 'dbNameInput' : 'cameoNameInput';
+    const input = document.getElementById(inputId);
+    const name = input.value.trim();
+    if(!name) return;
+    const data = loadPool(key);
+    data.push({name, paid:false});
+    savePool(key, data);
+    input.value = '';
+    renderPool(listId, key);
+  }
+  function markPaid(key, idx, checked){
+    const data = loadPool(key);
+    if(data[idx]){ data[idx].paid = checked; savePool(key, data); }
+  }
+  renderPool('dbPoolList','db');
+  renderPool('cameoPoolList','cameo');
+
+  // CAMEO VOTES
+  function loadVotes(){
+    return JSON.parse(localStorage.getItem('bp_votes') || '{}');
+  }
+  function saveVotes(v){
+    localStorage.setItem('bp_votes', JSON.stringify(v));
+  }
+  function renderVotes(){
+    const votes = loadVotes();
+    ['mariners','chad'].forEach(k=>{
+      const el = document.getElementById('count-'+k);
+      if(el) el.textContent = votes[k] || 0;
+    });
+  }
+  function vote(btn, key){
+    const votes = loadVotes();
+    const already = localStorage.getItem('bp_voted_'+key) === 'true';
+    if(already){
+      votes[key] = Math.max(0,(votes[key]||1)-1);
+      localStorage.setItem('bp_voted_'+key,'false');
+      btn.classList.remove('voted');
+    } else {
+      votes[key] = (votes[key]||0)+1;
+      localStorage.setItem('bp_voted_'+key,'true');
+      btn.classList.add('voted');
+    }
+    saveVotes(votes);
+    renderVotes();
+  }
+  renderVotes();
+  ['mariners','chad'].forEach(k=>{
+    if(localStorage.getItem('bp_voted_'+k)==='true'){
+      document.querySelector(`.vote-btn[onclick*="${k}"]`)?.classList.add('voted');
+    }
+  });
+</script>
+
+</body>
+</html>
